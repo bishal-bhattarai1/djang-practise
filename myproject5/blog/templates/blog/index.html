@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog Title</title>
+</head>
+
+<body>
+
+    <h1>Welcome to My Blog</h1>
+
+    <p>This is the index page of my blog. Here you will find various articles and posts on different topics.</p>
+
+
+    <!-- HTML comment: This comment is not displayed on the webpage -->
+
+    <!-- Django multiline comment: Everything inside this block is ignored by Django -->
+    {% comment %}
+        This is a multiline comment.
+        We can write multiple lines of explanation here.
+    {% endcomment %}
+
+    <!-- Django single-line comment -->
+    {# This is a single-line Django comment #}
+
+
+    <!-- Displaying variables received from views.py -->
+
+    <!-- Displaying a simple string variable -->
+    <p>Name: {{ name }}</p>
+
+    <!-- Displaying an integer variable -->
+    <p>Age: {{ age }}</p>
+
+
+    <!-- Accessing list items using index numbers (index starts from 0) -->
+    <!-- skills.0 = Python and skills.1 = Java -->
+    <p>Skills: {{ skills.0 }}, {{ skills.1 }}</p>
+
+    <!-- Displaying the complete list -->
+    <p>All Skills: {{ skills }}</p>
+
+
+    <!-- Accessing object properties using dot notation -->
+    <!-- user.name accesses the name property of the User object -->
+    <p>User Name: {{ user.name }}</p>
+
+    <!-- user.age accesses the age property of the User object -->
+    <p>User Age: {{ user.age }}</p>
+
+
+    <!-- Accessing dictionary values using their keys -->
+    <!-- blog.title accesses the title from the blog dictionary -->
+    <p>Blog Title: {{ blog.title }}</p>
+
+    <!-- Displaying the date and time from the blog dictionary -->
+    <p>Blog Created At: {{ blog.created_at }}</p>
+
+
+    <!-- Displaying HTML content stored in views.py -->
+
+    <!-- By default, Django escapes HTML tags for security -->
+    <!-- So HTML tags are displayed as plain text -->
+    <p>Blog Content: {{ blog.content }}</p>
+
+
+    <!-- Using the safe filter to render HTML tags in the browser -->
+    <!-- Only use safe when the HTML content is trusted -->
+    <p>Blog Content: {{ blog.content|safe }}</p>
+
+
+    <!-- DEFAULT FILTER -->
+    <!-- Displays the given default value if the variable is empty, False or None -->
+    <p>Default Empty Value: {{ empty_value|default:"No value provided" }}</p>
+
+
+    <!-- DEFAULT_IF_NONE FILTER -->
+    <!-- Displays the given value only when the variable is None -->
+    <p>Default Empty Value: {{ empty_value|default_if_none:"No data" }}</p>
+
+</body>
+</html>
