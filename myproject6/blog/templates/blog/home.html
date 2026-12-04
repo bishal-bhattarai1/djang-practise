@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p><h1>MY PROJECT 6</h1></p>
+    <hr>
+    <p>Author Title: {{post.title}}</p>
+    <p>Author Title UPPER CASE: {{post.title|upper}}</p>
+    <p>Author Title in LOWER CASE: {{post.title | lower}}</p>
+    <p>Title in Captial: {{post.title| capfirst}}</p>
+    <p>Title Case: {{post.title|title}}</p>
+    <p><b>TrancateChar:</b> {{ post.title|truncatechars:20 }}</p>
+    <p>TrancateWord: {{post.title|truncatewords:2}}</p>
+    <p><b>LineBrack:</b> {{ post.title|linebreaks}}</p>
+    <p>Descriptions: {{post.descriptions}}</p>
+    <hr/>
+    {% comment %} Add {% endcomment %}
+    <p><b>Original Price:</b> {{ post.price }}</p>
+    <p><b>Original Price(+5):</b> {{ post.price|add:5 }}</p>
+    
+    {% comment %} Division By {% endcomment %} 
+    {% if post.number|divisibleby:2%}
+    <p>{{ post.number }} is Even</p>
+    {% else %}
+    <p>{{ post.number }} is Odd</p>
+    {% endif%}
+    
+    {% comment %} List Filter {% endcomment %}
+    <p><b>first Tag:</b> {{ post.tags|last }}</p>
+    <p><b>Total Tag:</b> {{ post.tags|length }}</p>
+    <p><b>Slice (First 2):</b> {{ post.tags|slice:":2" }}</p>
+    <p><b>Join Tag:</b> {{ post.tags|join:" ," }}</p>
+    <hr />
+
+    <p>Author Available?:{{post.author|yesno:"Yes,No,MayBe"}}</p>
+    <p>Comments Counts?: {{post.comments_count}} Comment{{post.comments_count|pluralize}}</p>
+    <hr />
+    {% comment %} Date Filter {% endcomment %}
+    <p><b>Created At:</b> {{ post.created_at }}</p>
+    <p><b>Formated Date:</b> {{ post.created_at|date:"D d M Y"}}</p>
+    <p><b>Time Only:</b> {{ post.created_at|time:"H:i" }}</p>
+    {% comment %} Encoding and formatting {% endcomment %}
+    <p><b>Title Encode:</b> {{ post.title|urlencode }}</p>
+    <p><b>Float Formate Example:</b> {{ 123.4567891|floatformat:3 }}</p>
+    <hr />
+
+</body>
+</html>
