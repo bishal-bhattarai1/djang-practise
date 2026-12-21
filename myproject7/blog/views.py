@@ -3,7 +3,7 @@ from datetime import datetime
 
 def blog_details(request):
     blogs =[
-        {"title":"Dhango Basics","is_featured":True, "author":"Mohit Kumar"},
+        {"title":"Django Basics","is_featured":True, "author":"Mohit Kumar"},
         {"title":"Django Advanced","is_featured":False, "author":""},
         {"title":"Django REST Framework","is_featured":False, "author":"Anu Choudhary"},
     ]
