@@ -1,0 +1,15 @@
+
+
+Templates #4
+Inheritance & Static
+How to create a base template
+
+How inheritance works
+
+How to include a navbar
+
+How static files are set up
+
+How to use forms and CSRF token
+
+How to use the URL tag

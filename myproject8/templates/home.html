@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %} Home Page {% endblock %}
+
+
+{% block content %}
+<h1>Welcome to Home Page</h1>
+<p>This is the home page</p>
+
+<img src="{% static 'images/back.jpeg' %}" alt="Home Image">
+
+<form action="" method="POST">
+    {% csrf_token %}
+    <input type="text" name="Username" placeholder="Username" id="">
+    <input type="text" name="Password" placeholder="Password" id="">
+
+    <button type="submit"> Login </button>
+
+</form>
+<button onclick="showAlert()">Click ME</button>
+
+{% endblock %}
